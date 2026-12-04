@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary: var(--primary);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+/* Dark-only theme: the game is designed for evening, in-app usage. */
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.16 0.03 265);
+  --foreground: oklch(0.97 0.01 265);
+  --primary: oklch(0.5 0.19 25);
+  --secondary: oklch(0.26 0.05 265 / 60%);
+  --muted-foreground: oklch(0.72 0.03 265);
+  --border: oklch(0.85 0.05 265 / 12%);
+  --ring: oklch(0.78 0.16 75);
+
+  --brand-primary: #b3202e;
+  --brand-accent: #e5484d;
+  --brand-gold: #f59e0b;
+  --brand-gold-soft: #fbbf24;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: linear-gradient(
+      145deg,
+      oklch(0.28 0.06 265 / 55%),
+      oklch(0.2 0.04 265 / 35%)
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .cta-glow {
+    background: linear-gradient(120deg, var(--brand-accent), var(--brand-primary));
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 12%) inset,
+      0 8px 30px -6px oklch(0.44 0.19 25 / 65%),
+      0 0 40px -8px var(--brand-gold);
+  }
+
+  .cta-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(120deg, var(--brand-gold-soft), transparent 40%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes cta-breathe {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 1px oklch(1 0 0 / 12%) inset,
+        0 8px 30px -6px oklch(0.44 0.19 25 / 65%),
+        0 0 40px -10px var(--brand-gold);
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px oklch(1 0 0 / 18%) inset,
+        0 10px 40px -4px oklch(0.44 0.19 25 / 80%),
+        0 0 60px -4px var(--brand-gold);
+    }
+  }
+
+  .animate-breathe {
+    animation: cta-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes confetti-float {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(14px) rotate(180deg);
+      opacity: 0.35;
+    }
+  }
+
+  .animate-confetti {
+    animation: confetti-float 5s ease-in-out infinite;
+  }
+}
